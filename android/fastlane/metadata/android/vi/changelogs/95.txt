@@ -1,0 +1,2 @@
+Bảng IP công cộng và rò rỉ DNS mới hiển thị địa chỉ công cộng, nhà mạng và trình phân giải trả lời truy vấn DNS.
+Bản phát hành GitHub nay kèm APK Android đa năng do CI tạo.

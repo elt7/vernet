@@ -1,0 +1,2 @@
+Een nieuw paneel voor openbaar IP en DNS-lekken toont het openbare adres, de provider en welke resolver DNS-vragen beantwoordt.
+GitHub-releases bevatten nu een universele Android-APK die door CI is gebouwd.

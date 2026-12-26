@@ -1,0 +1,2 @@
+Un nouveau panneau IP publique et fuite DNS affiche l'adresse publique, le fournisseur et le résolveur qui répond aux requêtes DNS.
+Les versions GitHub incluent désormais un APK Android universel produit par la CI.

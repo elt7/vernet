@@ -1,3 +1,1 @@
-Vernet is nu volledig in het Duits vertaald.
-Kies je taal bij de eerste keer openen van Vernet, of wijzig deze in Instellingen.
-Tijden en datums volgen je taal.
+Een nieuw paneel voor openbaar IP en DNS-lekken toont het openbare adres, de provider en welke resolver DNS-vragen beantwoordt.

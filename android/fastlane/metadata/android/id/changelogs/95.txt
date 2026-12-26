@@ -1,0 +1,2 @@
+Panel IP publik dan kebocoran DNS yang baru menampilkan alamat publik, ISP, dan resolver yang menjawab kueri DNS.
+Rilis GitHub kini menyertakan APK Android universal yang dibuat oleh CI.

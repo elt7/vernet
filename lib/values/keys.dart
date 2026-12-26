@@ -141,7 +141,9 @@ enum WidgetKey implements Comparable<WidgetKey> {
   updateBetaOptInTile('updateBetaOptInTile'),
   updateCopyCommandButton('updateCopyCommandButton'),
   cameraDetectionButton('cameraDetectionButton'),
-  cameraDetectionRescanButton('cameraDetectionRescanButton');
+  cameraDetectionRescanButton('cameraDetectionRescanButton'),
+  publicIpDnsRefreshButton('publicIpDnsRefreshButton'),
+  publicIpDnsCopyButton('publicIpDnsCopyButton');
 
   const WidgetKey(this.value);
   final String value;

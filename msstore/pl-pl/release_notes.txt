@@ -1,1 +1,1 @@
-W tym wydaniu Vernet na Windows się nie zmienił.
+Nowy panel publicznego IP i wycieku DNS pokazuje adres publiczny, dostawcę i resolver odpowiadający na zapytania DNS.

@@ -1,0 +1,2 @@
+Et nyt panel for offentlig IP og DNS-læk viser den offentlige adresse, udbyderen og hvilken resolver der svarer på DNS-forespørgsler.
+GitHub-udgivelser indeholder nu en universel Android-APK bygget af CI.

@@ -1,0 +1,2 @@
+Um novo painel de IP público e vazamento de DNS mostra o endereço público, o provedor e qual resolvedor responde às consultas DNS.
+As releases no GitHub agora incluem um APK Android universal gerado pela CI.

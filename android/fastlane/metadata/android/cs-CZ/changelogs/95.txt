@@ -1,0 +1,2 @@
+Nový panel veřejné IP a úniku DNS ukazuje veřejnou adresu, poskytovatele a resolver, který odpovídá na DNS dotazy.
+Vydání na GitHubu nyní obsahují univerzální Android APK sestavené v CI.

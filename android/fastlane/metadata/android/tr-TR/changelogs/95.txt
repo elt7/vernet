@@ -1,0 +1,2 @@
+Yeni Genel IP ve DNS sızıntısı paneli genel adresi, ISS'yi ve DNS sorgularına yanıt veren çözümleyiciyi gösterir.
+GitHub sürümleri artık CI tarafından oluşturulan evrensel bir Android APK içeriyor.

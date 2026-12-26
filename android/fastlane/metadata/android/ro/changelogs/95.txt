@@ -1,0 +1,2 @@
+Un panou nou de IP public și scurgere DNS arată adresa publică, furnizorul și resolverul care răspunde interogărilor DNS.
+Versiunile GitHub includ acum un APK Android universal construit de CI.

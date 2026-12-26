@@ -1,0 +1,2 @@
+Un nuevo panel de IP pública y fuga de DNS muestra la dirección pública, el proveedor y qué resolvedor responde las consultas DNS.
+Las publicaciones de GitHub ahora incluyen un APK Android universal generado por la CI.

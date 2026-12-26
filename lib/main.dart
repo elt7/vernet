@@ -30,6 +30,7 @@ import 'package:vernet/pages/onboarding/language_page.dart';
 import 'package:vernet/pages/onboarding/walkthrough_page.dart';
 import 'package:vernet/pages/onboarding/wifi_prompt_page.dart';
 import 'package:vernet/pages/ping_page/ping_page.dart';
+import 'package:vernet/pages/public_ip_dns_page.dart';
 import 'package:vernet/pages/server_checker_page.dart';
 import 'package:vernet/pages/settings_page.dart';
 import 'package:vernet/pages/subnet_calculator_page.dart';
@@ -444,19 +445,24 @@ class _HomePageState extends State<TabBarPage> {
         onTap: () => _selectPage(7),
       ),
       SidebarXItem(
+        icon: Icons.travel_explore,
+        label: l10n.navPublicIpDns,
+        onTap: () => _selectPage(8),
+      ),
+      SidebarXItem(
         icon: Icons.hub,
         label: l10n.navFindSwitch,
-        onTap: () => _selectPage(8),
+        onTap: () => _selectPage(9),
       ),
       SidebarXItem(
         icon: Icons.power_settings_new,
         label: l10n.navWakeOnLan,
-        onTap: () => _selectPage(9),
+        onTap: () => _selectPage(10),
       ),
       SidebarXItem(
         icon: Icons.volunteer_activism,
         label: l10n.navSupport,
-        onTap: () => _selectPage(10),
+        onTap: () => _selectPage(11),
       ),
     ];
   }
@@ -590,7 +596,7 @@ class _HomePageState extends State<TabBarPage> {
       ),
       headerBuilder: _buildSidebarHeader,
       separatorBuilder: (context, index) {
-        if (index == 2 || index == 5 || index == 8) {
+        if (index == 2 || index == 5 || index == 9) {
           return Divider(
             height: 16,
             indent: _sidebarController.extended ? 16 : 8,
@@ -731,9 +737,10 @@ class _HomePageState extends State<TabBarPage> {
       5 => l10n.navFindWebsiteAddresses,
       6 => l10n.navFindDeviceName,
       7 => l10n.navSubnetCalculator,
-      8 => l10n.navFindSwitch,
-      9 => l10n.navWakeOnLan,
-      10 => l10n.navSupport,
+      8 => l10n.navPublicIpDns,
+      9 => l10n.navFindSwitch,
+      10 => l10n.navWakeOnLan,
+      11 => l10n.navSupport,
       _ => l10n.navSettings,
     };
   }
@@ -747,9 +754,10 @@ class _HomePageState extends State<TabBarPage> {
         5 => const DNSPage(),
         6 => const ReverseDNSPage(),
         7 => const SubnetCalculatorPage(),
-        8 => const NeighborDiscoveryPage(),
-        9 => const WakeOnLanPage(),
-        10 => const DonatePage(),
+        8 => const PublicIpDnsPage(),
+        9 => const NeighborDiscoveryPage(),
+        10 => const WakeOnLanPage(),
+        11 => const DonatePage(),
         _ => const SettingsPage(),
       };
 }
