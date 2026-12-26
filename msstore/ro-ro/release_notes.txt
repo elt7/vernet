@@ -1,3 +1,1 @@
-Vernet este acum tradus complet în germană.
-Alegeți limba la prima deschidere a Vernet sau modificați-o în Setări.
-Orele și datele urmează limba dumneavoastră.
+Un panou nou de IP public și scurgere DNS arată adresa publică, furnizorul și resolverul care răspunde interogărilor DNS.

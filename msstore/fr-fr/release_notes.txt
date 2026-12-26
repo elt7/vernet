@@ -1,3 +1,1 @@
-Vernet est désormais entièrement traduit en allemand.
-Choisissez votre langue à la première ouverture de Vernet ou modifiez-la dans Réglages.
-Les heures et les dates suivent votre langue.
+Un nouveau panneau IP publique et fuite DNS affiche l'adresse publique, le fournisseur et le résolveur qui répond aux requêtes DNS.

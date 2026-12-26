@@ -1,0 +1,160 @@
+name: Build, test, and release APK
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-release-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Test and build universal APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Generate localizations
+        run: flutter gen-l10n
+
+      - name: Generate code
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Run tests
+        run: flutter test
+
+      - name: Prepare Android signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          if [[ -n "${ANDROID_KEYSTORE_BASE64}" ]]; then
+            echo "${ANDROID_KEYSTORE_BASE64}" | base64 --decode > "${GITHUB_WORKSPACE}/upload.jks"
+            {
+              echo "storeFile=${GITHUB_WORKSPACE}/upload.jks"
+              echo "storePassword=${ANDROID_KEYSTORE_PASSWORD}"
+              echo "keyPassword=${ANDROID_KEY_PASSWORD}"
+              echo "keyAlias=${ANDROID_KEY_ALIAS}"
+            } > android/key.properties
+          else
+            keytool -genkeypair -v \
+              -keystore "${GITHUB_WORKSPACE}/ci-release.jks" \
+              -alias vernet \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -storepass android \
+              -keypass android \
+              -dname "CN=Vernet CI, OU=CI, O=Vernet, L=Internet, ST=Internet, C=US"
+            {
+              echo "storeFile=${GITHUB_WORKSPACE}/ci-release.jks"
+              echo "storePassword=android"
+              echo "keyPassword=android"
+              echo "keyAlias=vernet"
+            } > android/key.properties
+          fi
+
+      - name: Build universal release APK
+        # Flavors are required in this project; `dev` is the GitHub/F-Droid-style
+        # universal APK (no ABI split) that installs on any Android phone.
+        run: flutter build apk --release --flavor dev
+
+      - name: Read version
+        id: version
+        run: |
+          set -euo pipefail
+          full="$(sed -nE 's/^version: ([0-9]+\.[0-9]+\.[0-9]+\+[0-9]+)$/\1/p' pubspec.yaml)"
+          if [[ ! "$full" =~ ^[0-9]+\.[0-9]+\.[0-9]+\+[0-9]+$ ]]; then
+            echo "::error::pubspec.yaml must contain a version like 1.11.0+95."
+            exit 1
+          fi
+          version="${full%%+*}"
+          echo "full=${full}" >> "$GITHUB_OUTPUT"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+          echo "tag=v${version}" >> "$GITHUB_OUTPUT"
+
+      - name: Stage APK
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          src=""
+          for candidate in \
+            build/app/outputs/flutter-apk/app-dev-release.apk \
+            build/app/outputs/flutter-apk/app-release.apk \
+            build/app/outputs/apk/dev/release/app-dev-release.apk
+          do
+            if [[ -f "$candidate" ]]; then
+              src="$candidate"
+              break
+            fi
+          done
+          if [[ -z "$src" ]]; then
+            echo "::error::Universal release APK was not found."
+            find build/app/outputs -name '*.apk' -print || true
+            exit 1
+          fi
+          cp "$src" "dist/vernet-v${{ steps.version.outputs.version }}.apk"
+          sha256sum "dist/vernet-v${{ steps.version.outputs.version }}.apk" \
+            | tee "dist/vernet-v${{ steps.version.outputs.version }}.apk.sha256"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v6
+        with:
+          name: vernet-v${{ steps.version.outputs.version }}-apk
+          path: |
+            dist/vernet-v${{ steps.version.outputs.version }}.apk
+            dist/vernet-v${{ steps.version.outputs.version }}.apk.sha256
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.version.outputs.tag }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          apk="dist/vernet-v${VERSION}.apk"
+          hash="$(cut -d' ' -f1 "${apk}.sha256")"
+          notes="Vernet v${VERSION}
+
+          - Painel de IP público e vazamento de DNS: endereço público, provedor, resolvedor DNS e interpretação de privacidade.
+          - APK Android universal gerado automaticamente pela CI.
+
+          SHA-256 de vernet-v${VERSION}.apk:
+          ${hash}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release ${TAG} already exists; skipping create."
+            exit 0
+          fi
+          gh release create "$TAG" "$apk" \
+            --title "Vernet v${VERSION}" \
+            --notes "$notes"

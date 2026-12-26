@@ -1,0 +1,2 @@
+A new Public IP and DNS leak panel shows the public address, ISP, and which resolver answers DNS queries.
+GitHub releases now include a universal Android APK built by CI.

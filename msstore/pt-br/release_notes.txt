@@ -1,1 +1,1 @@
-Nenhuma mudança no Vernet para Windows nesta versão.
+Um novo painel de IP público e vazamento de DNS mostra o endereço público, o provedor e qual resolvedor responde às consultas DNS.

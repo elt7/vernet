@@ -1,2 +1,1 @@
-The support page now links to the Vernet YouTube community.
-The Vernet website now has a blog with network guides and tips.
+A new Public IP and DNS leak panel shows the public address, ISP, and which resolver answers DNS queries.

@@ -3,7 +3,7 @@ import 'package:vernet/models/changelog_entry.dart';
 import 'package:vernet/values/store_links.dart';
 
 /// The version these notes describe: the `version:` in `pubspec.yaml`.
-const String changelogVersion = '1.10.1';
+const String changelogVersion = '1.11.0';
 
 /// Release notes for [changelogVersion], in the language [l10n] renders.
 ///
@@ -14,8 +14,8 @@ const String changelogVersion = '1.10.1';
 ChangelogEntry currentChangelog(AppLocalizations l10n) => ChangelogEntry(
       version: changelogVersion,
       changes: [
-        l10n.changelogYoutubeCommunity,
-        l10n.changelogGuidesBlog,
+        l10n.changelogPublicIpDns,
+        l10n.changelogGithubApk,
       ],
     );
 

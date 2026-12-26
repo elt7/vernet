@@ -1,0 +1,2 @@
+Un nuovo pannello IP pubblico e perdita DNS mostra l'indirizzo pubblico, il provider e quale resolver risponde alle query DNS.
+Le release GitHub includono ora un APK Android universale creato dalla CI.

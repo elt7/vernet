@@ -1,3 +1,1 @@
-A Vernet most németül is teljesen elérhető.
-A nyelvet a Vernet első megnyitásakor választhatja meg, vagy módosíthatja a Beállításokban.
-Az időpontok és dátumok a nyelvét követik.
+Az új nyilvános IP- és DNS-szivárgás panel megmutatja a nyilvános címet, a szolgáltatót és a DNS-lekérésekre válaszoló feloldót.

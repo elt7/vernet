@@ -1,0 +1,2 @@
+En ny panel för publik IP och DNS-läcka visar den publika adressen, leverantören och vilken resolver som svarar på DNS-frågor.
+GitHub-utgåvor innehåller nu en universell Android-APK byggd av CI.

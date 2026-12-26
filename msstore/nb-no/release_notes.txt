@@ -1,3 +1,1 @@
-Vernet er nå fullstendig oversatt til tysk.
-Velg språket ditt første gang du åpner Vernet, eller endre det i Innstillinger.
-Klokkeslett og datoer følger språket ditt.
+Et nytt panel for offentlig IP og DNS-lekkasje viser den offentlige adressen, leverandøren og hvilken resolver som svarer på DNS-spørringer.

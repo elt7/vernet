@@ -1,1 +1,1 @@
-En esta versión no hay cambios para Vernet en Windows.
+Un nuevo panel de IP pública y fuga de DNS muestra la dirección pública, el proveedor y qué resolvedor responde las consultas DNS.

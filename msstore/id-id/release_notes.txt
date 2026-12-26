@@ -1,3 +1,1 @@
-Vernet kini diterjemahkan sepenuhnya ke bahasa Jerman.
-Pilih bahasa saat pertama kali membuka Vernet, atau ubah di Pengaturan.
-Waktu dan tanggal mengikuti bahasa Anda.
+Panel IP publik dan kebocoran DNS yang baru menampilkan alamat publik, ISP, dan resolver yang menjawab kueri DNS.

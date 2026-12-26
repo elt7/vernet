@@ -1,0 +1,2 @@
+Uusi julkisen IP:n ja DNS-vuodon paneeli näyttää julkisen osoitteen, palveluntarjoajan ja DNS-kyselyihin vastaavan resolverin.
+GitHub-julkaisut sisältävät nyt CI:n rakentaman yleisen Android-APK:n.

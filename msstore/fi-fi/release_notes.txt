@@ -1,3 +1,1 @@
-Vernet on nyt käännetty kokonaan saksaksi.
-Valitse kieli ensimmäisellä Vernet-avauksella tai muuta se Asetuksissa.
-Kellonajat ja päivämäärät noudattavat kieltäsi.
+Uusi julkisen IP:n ja DNS-vuodon paneeli näyttää julkisen osoitteen, palveluntarjoajan ja DNS-kyselyihin vastaavan resolverin.

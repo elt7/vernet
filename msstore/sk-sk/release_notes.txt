@@ -1,1 +1,1 @@
-V tejto verzii sa pre Vernet na Windows nič nezmenilo.
+Nový panel verejnej IP a úniku DNS ukazuje verejnú adresu, poskytovateľa a resolver, ktorý odpovedá na DNS dopyty.

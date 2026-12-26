@@ -1,3 +1,1 @@
-Vernet giờ đã được dịch toàn bộ sang tiếng Đức.
-Hãy chọn ngôn ngữ khi mở Vernet lần đầu, hoặc thay đổi trong Cài đặt.
-Giờ và ngày tuân theo ngôn ngữ của bạn.
+Bảng IP công cộng và rò rỉ DNS mới hiển thị địa chỉ công cộng, nhà mạng và trình phân giải trả lời truy vấn DNS.

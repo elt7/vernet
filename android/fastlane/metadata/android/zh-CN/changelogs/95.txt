@@ -1,0 +1,2 @@
+新的公网 IP 与 DNS 泄漏面板会显示公网地址、运营商以及应答 DNS 查询的解析器。
+GitHub 发行版现在包含由 CI 构建的通用 Android APK。

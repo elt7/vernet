@@ -1,0 +1,2 @@
+새 공인 IP 및 DNS 유출 패널이 공인 주소, ISP, DNS 질의에 응답하는 리졸버를 보여 줍니다.
+GitHub 릴리스에 CI가 빌드한 범용 Android APK가 포함됩니다.

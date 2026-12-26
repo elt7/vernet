@@ -1,3 +1,1 @@
-Vernet gibt es jetzt vollständig auf Deutsch.
-Wähle deine Sprache beim ersten Öffnen von Vernet oder ändere sie in den Einstellungen.
-Uhrzeiten und Datumsangaben folgen deiner Sprache.
+Ein neues Feld für öffentliche IP und DNS-Lecks zeigt die öffentliche Adresse, den Anbieter und welcher Resolver DNS-Anfragen beantwortet.

@@ -5054,5 +5054,117 @@
   "cameraBlockOpenRouter": "Open router page",
   "@cameraBlockOpenRouter": {
     "description": "Dialog action that opens the router admin page at the gateway address."
+  },
+  "navPublicIpDns": "Public IP & DNS leak",
+  "@navPublicIpDns": {
+    "description": "Sidebar destination that shows the public IP, ISP, and DNS leak check."
+  },
+  "publicIpDnsTitle": "Public IP & DNS leak",
+  "@publicIpDnsTitle": {
+    "description": "Title of the public IP and DNS leak page."
+  },
+  "publicIpDnsSubtitle": "See the address the internet sees, who provides the connection, and which DNS resolver answers this device.",
+  "@publicIpDnsSubtitle": {
+    "description": "Intro sentence on the public IP and DNS leak page."
+  },
+  "publicIpDnsRefresh": "Test again",
+  "@publicIpDnsRefresh": {
+    "description": "Button that reruns the public IP and DNS lookup."
+  },
+  "publicIpDnsCopySummary": "Copy summary",
+  "@publicIpDnsCopySummary": {
+    "description": "Button that copies the public IP and DNS report."
+  },
+  "publicIpDnsCopied": "Summary copied",
+  "@publicIpDnsCopied": {
+    "description": "Snackbar after the public IP and DNS report is copied."
+  },
+  "publicIpDnsLoading": "Checking public IP and DNS…",
+  "@publicIpDnsLoading": {
+    "description": "Status text while the public IP and DNS lookup is running."
+  },
+  "publicIpDnsErrorOffline": "No internet connection. Connect and try again.",
+  "@publicIpDnsErrorOffline": {
+    "description": "Error when the public IP and DNS lookup has no network."
+  },
+  "publicIpDnsErrorTimeout": "The lookup timed out. Try again.",
+  "@publicIpDnsErrorTimeout": {
+    "description": "Error when the public IP and DNS lookup times out."
+  },
+  "publicIpDnsErrorGeneric": "Could not complete the lookup. Try again.",
+  "@publicIpDnsErrorGeneric": {
+    "description": "Error when the public IP and DNS lookup fails."
+  },
+  "publicIpDnsNotAvailable": "Not available",
+  "@publicIpDnsNotAvailable": {
+    "description": "Placeholder when IPv6 or another field could not be read."
+  },
+  "publicIpDnsPublicIpv4": "Public IPv4",
+  "@publicIpDnsPublicIpv4": {
+    "description": "Label for the public IPv4 address."
+  },
+  "publicIpDnsPublicIpv6": "Public IPv6",
+  "@publicIpDnsPublicIpv6": {
+    "description": "Label for the public IPv6 address."
+  },
+  "publicIpDnsIsp": "ISP",
+  "@publicIpDnsIsp": {
+    "description": "Label for the internet service provider."
+  },
+  "publicIpDnsOrg": "Organization",
+  "@publicIpDnsOrg": {
+    "description": "Label for the organization that owns the public IP."
+  },
+  "publicIpDnsAsn": "ASN",
+  "@publicIpDnsAsn": {
+    "description": "Label for the autonomous system number."
+  },
+  "publicIpDnsLocation": "Location",
+  "@publicIpDnsLocation": {
+    "description": "Label for city, region, and country of the public IP."
+  },
+  "publicIpDnsTimezone": "Timezone",
+  "@publicIpDnsTimezone": {
+    "description": "Label for the timezone of the public IP."
+  },
+  "publicIpDnsResolverTitle": "DNS resolver",
+  "@publicIpDnsResolverTitle": {
+    "description": "Card title for the DNS resolver that answered."
+  },
+  "publicIpDnsResolverIp": "Resolver IP",
+  "@publicIpDnsResolverIp": {
+    "description": "Label for the DNS resolver IP address."
+  },
+  "publicIpDnsResolverIsp": "Resolver network",
+  "@publicIpDnsResolverIsp": {
+    "description": "Label for the DNS resolver network or provider."
+  },
+  "publicIpDnsPrivacyTitle": "Leak and privacy",
+  "@publicIpDnsPrivacyTitle": {
+    "description": "Card title for the DNS leak interpretation."
+  },
+  "publicIpDnsPrivacyIndependent": "DNS is using an independent or encrypted resolver, or a VPN. The resolver network differs from the connection provider, or it matches a well-known public DNS service.",
+  "@publicIpDnsPrivacyIndependent": {
+    "description": "Privacy verdict when DNS uses an independent resolver or VPN."
+  },
+  "publicIpDnsPrivacyIsp": "DNS is being resolved by the connection provider. If a VPN or custom DNS was expected, this can be a DNS leak.",
+  "@publicIpDnsPrivacyIsp": {
+    "description": "Privacy verdict when DNS is resolved by the connection ISP."
+  },
+  "publicIpDnsPrivacyUnknown": "Could not tell whether DNS is leaving through the connection provider or an independent resolver.",
+  "@publicIpDnsPrivacyUnknown": {
+    "description": "Privacy verdict when DNS and ISP data cannot be compared."
+  },
+  "publicIpDnsConnectionTitle": "Connection",
+  "@publicIpDnsConnectionTitle": {
+    "description": "Card title for public IP, ISP, and location."
+  },
+  "changelogPublicIpDns": "A new Public IP and DNS leak panel shows the public address, ISP, and which resolver answers DNS queries",
+  "@changelogPublicIpDns": {
+    "description": "What's New release-note bullet."
+  },
+  "changelogGithubApk": "GitHub releases now include a universal Android APK built by CI",
+  "@changelogGithubApk": {
+    "description": "What's New release-note bullet."
   }
 }
