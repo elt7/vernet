@@ -131,14 +131,12 @@ class HostScanBloc extends Bloc<HostScanEvent, HostScanState> {
     try {
       wifiGatewayIP = await info.getWifiGatewayIP();
     } catch (e) {
-      debugPrint('Unimplemented error $e');
+      debugPrint('Unimplemented error ${e.runtimeType}');
     }
 
     final interface = await NetInterface.localInterface();
     final wifiIp = await info.getWifiIP();
-    debugPrint(
-      'Local Network Id: ${interface?.networkId} and ip: ${interface?.ipAddress}',
-    );
+    debugPrint('Local interface lookup complete');
 
     // network_info_plus keeps reporting the last Wi-Fi network it saw even after
     // the device has left it: the Android emulator answers 192.168.1.x while
@@ -153,7 +151,7 @@ class HostScanBloc extends Bloc<HostScanEvent, HostScanState> {
 
     if (appSettings.customSubnet.isNotEmpty) {
       gatewayIp = appSettings.customSubnet;
-      debugPrint('Taking gatewayIp from appSettings: $gatewayIp');
+      debugPrint('Using configured gateway');
     } else {
       // getWifiGatewayIP() is null on android 35, so the device's own address is
       // the fail-safe; only its subnet prefix is used from here on.
@@ -166,14 +164,11 @@ class HostScanBloc extends Bloc<HostScanEvent, HostScanState> {
         final value = source.value;
         if (value == null) continue;
         if (!_onKnownSubnet(value, knownSubnets)) {
-          debugPrint(
-            'Ignoring ${source.key} $value: no local interface is on that '
-            'subnet (known: ${knownSubnets.join(', ')})',
-          );
+          debugPrint('Ignoring gateway outside local subnets');
           continue;
         }
         gatewayIp = value;
-        debugPrint('Taking gatewayIp from ${source.key}: $gatewayIp');
+        debugPrint('Using detected gateway');
         break;
       }
     }
@@ -204,9 +199,7 @@ class HostScanBloc extends Bloc<HostScanEvent, HostScanState> {
     devicesSet.clear();
     mDnsDevices.clear();
     emit(const HostScanState.loadInProgress());
-    debugPrint(
-      'Starting new scan with subnet: $subnet, ip: $ip, gatewayIp: $gatewayIp',
-    );
+    debugPrint('Starting new scan');
     _setProgress(0);
 
     // Batch UI updates to avoid lag from sorting/emitting on every device
@@ -246,7 +239,7 @@ class HostScanBloc extends Bloc<HostScanEvent, HostScanState> {
       // A failed or crashed scan must not leave the UI (or the stored scan)
       // waiting forever.
       final detail = error is HostScanException ? ' (${error.kind})' : '';
-      debugPrint('Host scan failed$detail: $error');
+      debugPrint('Host scan failed$detail: ${error.runtimeType}');
       if (!emit.isDone) emit(const HostScanState.loadFailure());
       return;
     }
@@ -267,7 +260,8 @@ class HostScanBloc extends Bloc<HostScanEvent, HostScanState> {
     try {
       finishedScanId = await getCurrentScanId();
     } catch (error) {
-      debugPrint('Could not read the scan id for the notification: $error');
+      debugPrint(
+          'Could not read the scan id for the notification: ${error.runtimeType}');
     }
 
     try {
@@ -276,7 +270,7 @@ class HostScanBloc extends Bloc<HostScanEvent, HostScanState> {
         deviceCount: devicesSet.length,
       );
     } catch (error) {
-      debugPrint('Scan-complete notification failed: $error');
+      debugPrint('Scan-complete notification failed: ${error.runtimeType}');
     }
 
     // The trust pass runs after the result is on screen, so a slow or broken
@@ -289,7 +283,7 @@ class HostScanBloc extends Bloc<HostScanEvent, HostScanState> {
         );
       }
     } catch (error) {
-      debugPrint('Device trust evaluation failed: $error');
+      debugPrint('Device trust evaluation failed: ${error.runtimeType}');
     }
 
     // Hand the score the scan the user just finished, after the trust pass so
@@ -310,7 +304,7 @@ class HostScanBloc extends Bloc<HostScanEvent, HostScanState> {
           ),
         );
       } catch (error) {
-        debugPrint('Network score refresh failed: $error');
+        debugPrint('Network score refresh failed: ${error.runtimeType}');
       }
     }
   }
@@ -358,7 +352,7 @@ class HostScanBloc extends Bloc<HostScanEvent, HostScanState> {
       } catch (e) {
         // In tests or unusual circumstances the repo might still fail;
         // fall through and emit success below to avoid hanging.
-        debugPrint('Error watching scan repository: $e');
+        debugPrint('Error watching scan repository: ${e.runtimeType}');
       }
     }
 

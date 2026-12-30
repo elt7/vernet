@@ -36,7 +36,7 @@ class SshBannerReader {
       final line = banner.split('\n').first.trim();
       return line.startsWith('SSH-') ? line : null;
     } on Object catch (error) {
-      debugPrint('SSH banner read failed for $host:$port: $error');
+      debugPrint('SSH banner read failed: ${error.runtimeType}');
       return null;
     } finally {
       socket?.destroy();
