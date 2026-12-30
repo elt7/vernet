@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vernet/services/network_analysis/ssh_banner_reader.dart';
 
@@ -45,6 +46,24 @@ void main() {
       final reader = SshBannerReader(timeout: const Duration(seconds: 1));
 
       expect(await reader.readVersion('127.0.0.1', port: server.port), isNull);
+    });
+
+    test('connection errors keep addresses and ports out of logs', () async {
+      final messages = <String?>[];
+      final previous = debugPrint;
+      addTearDown(() => debugPrint = previous);
+      debugPrint = (message, {wrapWidth}) => messages.add(message);
+      final reader = SshBannerReader(
+        connect: (host, port, {timeout}) =>
+            Future.error(SocketException('refused by $host:$port')),
+      );
+
+      expect(await reader.readVersion('192.0.2.1', port: 45678), isNull);
+      expect(messages, isNotEmpty);
+      final log = messages.join();
+      expect(log, isNot(contains('192.0.2.1')));
+      expect(log, isNot(contains('45678')));
+      expect(log, isNot(contains('refused by')));
     });
 
     test('returns null when the connection fails', () async {

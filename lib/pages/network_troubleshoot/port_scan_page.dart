@@ -68,7 +68,7 @@ class _PortScanPageState extends State<PortScanPage>
   void _handleEvent(ActiveHost? host) {
     if (!mounted) return;
     if (host != null) {
-      debugPrint('Found open port : ${host.openPorts}');
+      debugPrint('Received port scan result');
       setState(() {
         _openPorts.addAll(host.openPorts);
       });

@@ -26,7 +26,7 @@ Future<String> getWifiSubnetMaskOrDefault(
     return await getWifiSubmask() ?? '255.255.255.0';
     // ignore: avoid_catching_errors
   } on TypeError catch (error) {
-    debugPrint('Failed to read Wi-Fi subnet mask: $error');
+    debugPrint('Failed to read Wi-Fi subnet mask: ${error.runtimeType}');
     return '255.255.255.0';
   }
 }
@@ -217,8 +217,7 @@ class DeviceScannerService extends ScannerService {
         final vendorName = await _vendorNameOf(activeHost);
         final openPortsStr =
             activeHost.openPorts.map((p) => p.port.toString()).join(',');
-        debugPrint(
-            'Host ${activeHost.address}: openPorts=${activeHost.openPorts.length}, ports=$openPortsStr, deviceType=${activeHost.deviceType}');
+        debugPrint('Processing discovered host');
         var device = await _deviceRepository.upsertByAddress(
           DeviceData(
             id: _newDeviceId(),
@@ -234,14 +233,14 @@ class DeviceScannerService extends ScannerService {
         );
         deviceByAddress[device.internetAddress] = device;
         emitDevice(device);
-        debugPrint('Device found: ${device.internetAddress}');
+        debugPrint('Device found');
 
         final name = await _deviceNameOf(activeHost);
         if (name == null || name == device.hostMake) return;
         device = await updateDevice(device, hostMake: name);
         emitDevice(device);
       } catch (error) {
-        debugPrint('Failed to store device ${activeHost.address}: $error');
+        debugPrint('Failed to store device: ${error.runtimeType}');
       }
     }
 
@@ -287,9 +286,9 @@ class DeviceScannerService extends ScannerService {
         );
         deviceByAddress[device.internetAddress] = device;
         emitDevice(device);
-        debugPrint('Device found via mDNS: ${device.internetAddress}');
+        debugPrint('Device found via mDNS');
       } catch (error) {
-        debugPrint('Failed to store mDNS device ${activeHost.address}: $error');
+        debugPrint('Failed to store mDNS device: ${error.runtimeType}');
       }
     }
 
@@ -330,10 +329,7 @@ class DeviceScannerService extends ScannerService {
                   );
 
         final seenAddresses = <String>{};
-        debugPrint(
-          'Scanning host ids ${effectiveRange.first}..${effectiveRange.last} '
-          'on subnet $subnet',
-        );
+        debugPrint('Starting host discovery');
         hostSubscription = HostScanBehaviorService()
             .scan(
           subnet: subnet,
@@ -386,7 +382,7 @@ class DeviceScannerService extends ScannerService {
         }
         await Future.wait(mdnsUpdates);
       } catch (error, stackTrace) {
-        debugPrint('Host scan failed: $error');
+        debugPrint('Host scan failed: ${error.runtimeType}');
         if (!controller.isClosed) controller.addError(error, stackTrace);
       } finally {
         cancelled = true;
@@ -419,7 +415,7 @@ class DeviceScannerService extends ScannerService {
       );
       debugPrint('Scan ended');
     } catch (error) {
-      debugPrint('Failed to finish scan ${scan.id}: $error');
+      debugPrint('Failed to finish scan: ${error.runtimeType}');
     }
   }
 
@@ -427,7 +423,7 @@ class DeviceScannerService extends ScannerService {
     try {
       return await MdnsScannerService.instance.searchMdnsDevices();
     } catch (error) {
-      debugPrint('Error searching mdns devices: $error');
+      debugPrint('Error searching mdns devices: ${error.runtimeType}');
       return const <ActiveHost>[];
     }
   }
@@ -436,7 +432,7 @@ class DeviceScannerService extends ScannerService {
     try {
       return await activeHost.getMacAddress();
     } catch (error) {
-      debugPrint('Failed to read MAC for ${activeHost.address}: $error');
+      debugPrint('Failed to read MAC: ${error.runtimeType}');
       return null;
     }
   }
@@ -445,7 +441,7 @@ class DeviceScannerService extends ScannerService {
     try {
       return (await activeHost.vendor)?.vendorName;
     } catch (error) {
-      debugPrint('Failed to resolve vendor for ${activeHost.address}: $error');
+      debugPrint('Failed to resolve vendor: ${error.runtimeType}');
       return null;
     }
   }
@@ -458,7 +454,7 @@ class DeviceScannerService extends ScannerService {
       }
       return await activeHost.deviceName;
     } catch (error) {
-      debugPrint('Failed to resolve name for ${activeHost.address}: $error');
+      debugPrint('Failed to resolve name: ${error.runtimeType}');
       return null;
     }
   }
@@ -555,10 +551,9 @@ class DeviceScannerService extends ScannerService {
         controller.add(updated);
       }
 
-      debugPrint(
-          'Enriched ${device.internetAddress}: ${ports.length} ports, type=$deviceType');
+      debugPrint('Device enrichment completed');
     } catch (error) {
-      debugPrint('Failed to scan ports for ${device.internetAddress}: $error');
+      debugPrint('Failed to scan ports: ${error.runtimeType}');
     }
   }
 }
