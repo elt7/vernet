@@ -1089,5 +1089,6 @@
   "publicIpDnsPrivacyUnknown": "DNS সংযোগ প্রদানকারী নাকি স্বাধীন রিজলভার দিয়ে যাচ্ছে তা বোঝা যায়নি।",
   "publicIpDnsConnectionTitle": "সংযোগ",
   "changelogPublicIpDns": "নতুন পাবলিক IP ও DNS লিক প্যানেল পাবলিক ঠিকানা, ISP এবং DNS প্রশ্নের উত্তরদাতা রিজলভার দেখায়",
-  "changelogGithubApk": "GitHub রিলিজে এখন CI দিয়ে তৈরি সার্বজনীন Android APK থাকে"
+  "changelogGithubApk": "GitHub রিলিজে এখন CI দিয়ে তৈরি সার্বজনীন Android APK থাকে",
+  "changelogLessNetworkLogData": "ডায়াগনস্টিক লগে এখন স্থানীয় নেটওয়ার্কের কম বিবরণ থাকে"
 }

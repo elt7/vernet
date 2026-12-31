@@ -1089,5 +1089,6 @@
   "publicIpDnsPrivacyUnknown": "Nem sikerült megállapítani, hogy a DNS a kapcsolat szolgáltatóján vagy független feloldón megy-e ki.",
   "publicIpDnsConnectionTitle": "Kapcsolat",
   "changelogPublicIpDns": "Az új nyilvános IP- és DNS-szivárgás panel megmutatja a nyilvános címet, a szolgáltatót és a DNS-lekérésekre válaszoló feloldót",
-  "changelogGithubApk": "A GitHub-kiadások mostantól tartalmaznak egy CI által készített univerzális Android APK-t"
+  "changelogGithubApk": "A GitHub-kiadások mostantól tartalmaznak egy CI által készített univerzális Android APK-t",
+  "changelogLessNetworkLogData": "A diagnosztikai naplók mostantól kevesebb részletet tartalmaznak a helyi hálózatról"
 }

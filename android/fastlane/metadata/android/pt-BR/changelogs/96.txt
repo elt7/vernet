@@ -1,0 +1,1 @@
+Os logs de diagnóstico agora incluem menos detalhes sobre a rede local.

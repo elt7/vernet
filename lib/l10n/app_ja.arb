@@ -1089,5 +1089,6 @@
   "publicIpDnsPrivacyUnknown": "DNSが接続事業者経由か独立リゾルバ経由かを判定できませんでした。",
   "publicIpDnsConnectionTitle": "接続",
   "changelogPublicIpDns": "新しい公開IPとDNSリークのパネルが、公開アドレス、ISP、DNS問い合わせに応答するリゾルバを表示します",
-  "changelogGithubApk": "GitHubリリースに、CIがビルドした汎用Android APKが含まれるようになりました"
+  "changelogGithubApk": "GitHubリリースに、CIがビルドした汎用Android APKが含まれるようになりました",
+  "changelogLessNetworkLogData": "診断ログに記録されるローカルネットワークの詳細情報を減らしました"
 }

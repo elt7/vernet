@@ -1089,5 +1089,6 @@
   "publicIpDnsPrivacyUnknown": "تعذّر تحديد ما إذا كان DNS يخرج عبر مزوّد الاتصال أو عبر محلّل مستقل.",
   "publicIpDnsConnectionTitle": "الاتصال",
   "changelogPublicIpDns": "لوحة جديدة لعنوان IP العام وتسرب DNS تعرض العنوان العام والمزوّد والمحلّل الذي يجيب استعلامات DNS",
-  "changelogGithubApk": "تتضمن إصدارات GitHub الآن حزمة APK أندرويد عامة يبنيها نظام CI"
+  "changelogGithubApk": "تتضمن إصدارات GitHub الآن حزمة APK أندرويد عامة يبنيها نظام CI",
+  "changelogLessNetworkLogData": "تتضمن سجلات التشخيص الآن تفاصيل أقل عن الشبكة المحلية"
 }

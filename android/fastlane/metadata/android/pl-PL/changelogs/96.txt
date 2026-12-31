@@ -1,0 +1,1 @@
+Dzienniki diagnostyczne zawierają teraz mniej szczegółów dotyczących sieci lokalnej.

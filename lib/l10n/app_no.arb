@@ -1089,5 +1089,6 @@
   "publicIpDnsPrivacyUnknown": "Kunne ikke avgjøre om DNS går via tilkoblingens leverandør eller en uavhengig resolver.",
   "publicIpDnsConnectionTitle": "Tilkobling",
   "changelogPublicIpDns": "Et nytt panel for offentlig IP og DNS-lekkasje viser den offentlige adressen, leverandøren og hvilken resolver som svarer på DNS-spørringer",
-  "changelogGithubApk": "GitHub-utgivelser inneholder nå en universell Android-APK bygget av CI"
+  "changelogGithubApk": "GitHub-utgivelser inneholder nå en universell Android-APK bygget av CI",
+  "changelogLessNetworkLogData": "Diagnoselogger inneholder nå færre detaljer om det lokale nettverket"
 }

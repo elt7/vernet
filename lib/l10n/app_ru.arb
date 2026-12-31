@@ -1089,5 +1089,6 @@
   "publicIpDnsPrivacyUnknown": "Не удалось определить, идёт ли DNS через провайдера соединения или через независимый резолвер.",
   "publicIpDnsConnectionTitle": "Соединение",
   "changelogPublicIpDns": "Новая панель публичного IP и утечки DNS показывает публичный адрес, провайдера и резолвер, отвечающий на DNS-запросы",
-  "changelogGithubApk": "Релизы GitHub теперь содержат универсальный Android APK, собранный CI"
+  "changelogGithubApk": "Релизы GitHub теперь содержат универсальный Android APK, собранный CI",
+  "changelogLessNetworkLogData": "Диагностические журналы теперь содержат меньше сведений о локальной сети"
 }

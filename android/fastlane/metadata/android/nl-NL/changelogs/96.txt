@@ -1,0 +1,1 @@
+Diagnostische logboeken bevatten nu minder details over het lokale netwerk.

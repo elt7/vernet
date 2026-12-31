@@ -1,0 +1,1 @@
+Tanılama günlükleri artık yerel ağ hakkında daha az ayrıntı içeriyor.

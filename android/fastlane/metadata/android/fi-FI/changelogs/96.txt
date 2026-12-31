@@ -1,0 +1,1 @@
+Vianmäärityslokit sisältävät nyt vähemmän tietoja paikallisverkosta.

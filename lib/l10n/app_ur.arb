@@ -1089,5 +1089,6 @@
   "publicIpDnsPrivacyUnknown": "یہ طے نہیں ہو سکا کہ DNS کنکشن فراہم کنندہ سے جا رہا ہے یا آزاد ریزالور سے۔",
   "publicIpDnsConnectionTitle": "کنکشن",
   "changelogPublicIpDns": "نیا عوامی IP اور DNS لیک پینل عوامی پتہ، ISP اور DNS سوالات کا جواب دینے والا ریزالور دکھاتا ہے",
-  "changelogGithubApk": "GitHub ریلیزز میں اب CI کا بنایا ہوا یونیورسل Android APK شامل ہے"
+  "changelogGithubApk": "GitHub ریلیزز میں اب CI کا بنایا ہوا یونیورسل Android APK شامل ہے",
+  "changelogLessNetworkLogData": "تشخیصی لاگز میں اب مقامی نیٹ ورک کی کم تفصیلات شامل ہیں"
 }

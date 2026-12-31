@@ -1,0 +1,1 @@
+Diagnostické protokoly nyní obsahují méně podrobností o místní síti.

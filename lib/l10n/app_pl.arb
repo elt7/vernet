@@ -1089,5 +1089,6 @@
   "publicIpDnsPrivacyUnknown": "Nie udało się ustalić, czy DNS wychodzi przez dostawcę połączenia, czy przez niezależny resolver.",
   "publicIpDnsConnectionTitle": "Połączenie",
   "changelogPublicIpDns": "Nowy panel publicznego IP i wycieku DNS pokazuje adres publiczny, dostawcę i resolver odpowiadający na zapytania DNS",
-  "changelogGithubApk": "Wydania GitHub zawierają teraz uniwersalny plik APK Androida zbudowany przez CI"
+  "changelogGithubApk": "Wydania GitHub zawierają teraz uniwersalny plik APK Androida zbudowany przez CI",
+  "changelogLessNetworkLogData": "Dzienniki diagnostyczne zawierają teraz mniej szczegółów dotyczących sieci lokalnej"
 }

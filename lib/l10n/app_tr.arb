@@ -1089,5 +1089,6 @@
   "publicIpDnsPrivacyUnknown": "DNS'in bağlantı sağlayıcısından mı yoksa bağımsız bir çözümleyiciden mi çıktığı belirlenemedi.",
   "publicIpDnsConnectionTitle": "Bağlantı",
   "changelogPublicIpDns": "Yeni Genel IP ve DNS sızıntısı paneli genel adresi, ISS'yi ve DNS sorgularına yanıt veren çözümleyiciyi gösterir",
-  "changelogGithubApk": "GitHub sürümleri artık CI tarafından oluşturulan evrensel bir Android APK içeriyor"
+  "changelogGithubApk": "GitHub sürümleri artık CI tarafından oluşturulan evrensel bir Android APK içeriyor",
+  "changelogLessNetworkLogData": "Tanılama günlükleri artık yerel ağ hakkında daha az ayrıntı içeriyor"
 }

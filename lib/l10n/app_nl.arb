@@ -1089,5 +1089,6 @@
   "publicIpDnsPrivacyUnknown": "Kon niet vaststellen of DNS via de verbindingsprovider of een onafhankelijke resolver loopt.",
   "publicIpDnsConnectionTitle": "Verbinding",
   "changelogPublicIpDns": "Een nieuw paneel voor openbaar IP en DNS-lekken toont het openbare adres, de provider en welke resolver DNS-vragen beantwoordt",
-  "changelogGithubApk": "GitHub-releases bevatten nu een universele Android-APK die door CI is gebouwd"
+  "changelogGithubApk": "GitHub-releases bevatten nu een universele Android-APK die door CI is gebouwd",
+  "changelogLessNetworkLogData": "Diagnostische logboeken bevatten nu minder details over het lokale netwerk"
 }

@@ -1089,5 +1089,6 @@
   "publicIpDnsPrivacyUnknown": "Tidak dapat menentukan apakah DNS keluar melalui penyedia koneksi atau resolver independen.",
   "publicIpDnsConnectionTitle": "Koneksi",
   "changelogPublicIpDns": "Panel IP publik dan kebocoran DNS yang baru menampilkan alamat publik, ISP, dan resolver yang menjawab kueri DNS",
-  "changelogGithubApk": "Rilis GitHub kini menyertakan APK Android universal yang dibuat oleh CI"
+  "changelogGithubApk": "Rilis GitHub kini menyertakan APK Android universal yang dibuat oleh CI",
+  "changelogLessNetworkLogData": "Log diagnostik kini memuat lebih sedikit detail tentang jaringan lokal"
 }

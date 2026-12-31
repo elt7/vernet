@@ -1089,5 +1089,6 @@
   "publicIpDnsPrivacyUnknown": "Nepodařilo se zjistit, zda DNS odchází přes poskytovatele připojení, nebo přes nezávislý resolver.",
   "publicIpDnsConnectionTitle": "Připojení",
   "changelogPublicIpDns": "Nový panel veřejné IP a úniku DNS ukazuje veřejnou adresu, poskytovatele a resolver, který odpovídá na DNS dotazy",
-  "changelogGithubApk": "Vydání na GitHubu nyní obsahují univerzální Android APK sestavené v CI"
+  "changelogGithubApk": "Vydání na GitHubu nyní obsahují univerzální Android APK sestavené v CI",
+  "changelogLessNetworkLogData": "Diagnostické protokoly nyní obsahují méně podrobností o místní síti"
 }

@@ -1,0 +1,1 @@
+Diagnoseprotokolle enthalten jetzt weniger Details zum lokalen Netzwerk.

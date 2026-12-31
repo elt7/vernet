@@ -1089,5 +1089,6 @@
   "publicIpDnsPrivacyUnknown": "无法判断 DNS 是经由连接提供方还是独立解析器发出。",
   "publicIpDnsConnectionTitle": "连接",
   "changelogPublicIpDns": "新的公网 IP 与 DNS 泄漏面板会显示公网地址、运营商以及应答 DNS 查询的解析器",
-  "changelogGithubApk": "GitHub 发行版现在包含由 CI 构建的通用 Android APK"
+  "changelogGithubApk": "GitHub 发行版现在包含由 CI 构建的通用 Android APK",
+  "changelogLessNetworkLogData": "诊断日志现在包含更少的本地网络详细信息"
 }

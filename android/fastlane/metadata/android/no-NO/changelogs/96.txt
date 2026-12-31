@@ -1,0 +1,1 @@
+Diagnoselogger inneholder nå færre detaljer om det lokale nettverket.

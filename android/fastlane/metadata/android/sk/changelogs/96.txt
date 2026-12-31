@@ -1,0 +1,1 @@
+Diagnostické záznamy teraz obsahujú menej podrobností o lokálnej sieti.
