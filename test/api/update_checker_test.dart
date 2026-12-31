@@ -8,8 +8,10 @@ import 'package:http/testing.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vernet/api/update_checker.dart';
+import 'package:vernet/l10n/app_localizations.dart';
 import 'package:vernet/main.dart';
 import 'package:vernet/providers/dark_theme_provider.dart';
+import 'package:vernet/values/build_flavor.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -17,6 +19,7 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     await appSettings.setInAppInternet(false);
+    await appSettings.setBetaUpdates(false);
 
     // Mock PackageInfo
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -162,15 +165,59 @@ void main() {
       expect(result, isFalse);
     });
 
-    test('stable reads the promoted release, beta the newest of any kind', () {
+    test('dev checks the fork for stable and beta releases', () {
       expect(
-        releaseApiUrlFor(beta: false).toString(),
-        'https://api.github.com/repos/osociety/vernet/releases/latest',
+        releaseApiUrlFor(beta: false, flavor: 'dev').toString(),
+        'https://api.github.com/repos/elt7/vernet/releases/latest',
       );
       expect(
-        releaseApiUrlFor(beta: true).toString(),
-        'https://api.github.com/repos/osociety/vernet/releases?per_page=1',
+        releaseApiUrlFor(beta: true, flavor: 'dev').toString(),
+        'https://api.github.com/repos/elt7/vernet/releases?per_page=1',
       );
+    });
+
+    test('non-dev flavors retain upstream update endpoints', () {
+      for (final flavor in ['', 'store', 'fdroid']) {
+        expect(
+          releaseApiUrlFor(beta: false, flavor: flavor).toString(),
+          'https://api.github.com/repos/osociety/vernet/releases/latest',
+        );
+        expect(
+          releaseApiUrlFor(beta: true, flavor: flavor).toString(),
+          'https://api.github.com/repos/osociety/vernet/releases?per_page=1',
+        );
+        for (final beta in [false, true]) {
+          expect(
+            releasePageUrlFor(beta: beta, flavor: flavor),
+            'https://github.com/osociety/vernet/releases/latest',
+          );
+        }
+      }
+    });
+
+    test('the actual checker selects the build flavor and release channel',
+        () async {
+      final owner = appFlavor == 'dev' ? 'elt7' : 'osociety';
+      for (final beta in [false, true]) {
+        final client = MockClient((request) async {
+          expect(
+            request.url.toString(),
+            beta
+                ? 'https://api.github.com/repos/$owner/vernet/releases?per_page=1'
+                : 'https://api.github.com/repos/$owner/vernet/releases/latest',
+          );
+          return http.Response(
+            beta
+                ? jsonEncode([releaseMap('v2.0.0', prerelease: true)])
+                : release('v2.0.0'),
+            200,
+          );
+        });
+        expect(
+          await checkUpdatesForTest('1.0.0+1', client: client, beta: beta),
+          isTrue,
+        );
+      }
     });
 
     test('offers the newest pre-release to a beta install', () async {
@@ -206,6 +253,44 @@ void main() {
       final result = await checkUpdatesForTest('1.0.0+1', client: client);
       expect(result, isFalse);
     });
+  });
+
+  group('GitHub update button', () {
+    for (final beta in [false, true]) {
+      testWidgets('dev opens the fork release page (beta: $beta)',
+          (tester) async {
+        await appSettings.setBetaUpdates(beta);
+        await tester.pumpWidget(
+          ChangeNotifierProvider<DarkThemeProvider>(
+            create: (_) => DarkThemeProvider(),
+            child: MaterialApp(
+              locale: const Locale('en'),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const Scaffold(body: SizedBox()),
+            ),
+          ),
+        );
+
+        final opened = navigateToStore(
+          tester.element(find.byType(Scaffold)),
+          flavor: 'dev',
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('GitHub'));
+        await tester.pumpAndSettle();
+
+        final link = beta
+            ? 'https://github.com/elt7/vernet/releases'
+            : 'https://github.com/elt7/vernet/releases/latest';
+        expect(find.text(link), findsOneWidget);
+
+        // Close the warning instead of launching an external app.
+        Navigator.of(tester.element(find.text(link))).pop();
+        await tester.pumpAndSettle();
+        await opened;
+      });
+    }
   });
 
   group('checkForUpdates widget tests', () {

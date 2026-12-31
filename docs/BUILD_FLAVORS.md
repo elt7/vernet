@@ -6,7 +6,7 @@ Android is built in three flavors, and they differ in behavior, not only in id.
 
 | Flavor | Ships to | Behavior |
 |--------|----------|----------|
-| `dev` | GitHub releases | Ad-free, checks GitHub for a newer release at startup. |
+| `dev` | GitHub releases | Ad-free, checks releases from `elt7/vernet` at startup. |
 | `fdroid` | F-Droid | Ad-free and makes no GitHub request at all: no update check on startup and no update tile in Settings. |
 | `store` | Google Play (`org.fsociety.vernet.store`) | Ad-free build plus AdMob banners and the in-app review prompt. |
 

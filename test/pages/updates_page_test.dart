@@ -166,14 +166,26 @@ void main() {
       expect(playBetaOptInUrl, contains('apps/testing/org.fsociety.vernet'));
     });
 
-    test('an F-Droid install is not pointed at Play', () {
+    test('the dev build links to the fork beta releases', () {
       final guidance = UpdatesPage.guidanceFor(
         os: 'android',
         isStoreBuild: false,
         l10n: l10nEn(),
+        flavor: 'dev',
       );
 
-      expect(guidance.betaLinkUrl, isNot(contains('play.google.com')));
+      expect(guidance.betaLinkUrl, 'https://github.com/elt7/vernet/releases');
+    });
+
+    test('an F-Droid install retains the upstream release link', () {
+      final guidance = UpdatesPage.guidanceFor(
+        os: 'android',
+        isStoreBuild: false,
+        l10n: l10nEn(),
+        flavor: 'fdroid',
+      );
+
+      expect(guidance.betaLinkUrl, githubReleasesUrl);
       expect(guidance.betaHowTo, contains('F-Droid'));
     });
 

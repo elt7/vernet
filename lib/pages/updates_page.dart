@@ -62,6 +62,7 @@ class UpdatesPage extends StatefulWidget {
     required String os,
     required bool isStoreBuild,
     required AppLocalizations l10n,
+    String flavor = appFlavor,
   }) {
     switch (os) {
       case 'android':
@@ -78,7 +79,7 @@ class UpdatesPage extends StatefulWidget {
                 autoUpdate: l10n.updatesFdroidAuto,
                 betaHowTo: l10n.updatesFdroidBetaHow,
                 betaLinkLabel: l10n.updatesFdroidBetaLink,
-                betaLinkUrl: githubReleasesUrl,
+                betaLinkUrl: githubUpdateReleasesUrlFor(flavor: flavor),
               );
       case 'linux':
         return UpdateGuidance(
