@@ -11,7 +11,7 @@ import 'package:vernet/api/update_checker.dart';
 import 'package:vernet/l10n/app_localizations.dart';
 import 'package:vernet/main.dart';
 import 'package:vernet/providers/dark_theme_provider.dart';
-import 'package:vernet/values/build_flavor.dart';
+import 'package:vernet/values/build_flavor.dart' as vernet_flavor;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -197,7 +197,7 @@ void main() {
 
     test('the actual checker selects the build flavor and release channel',
         () async {
-      final owner = appFlavor == 'dev' ? 'elt7' : 'osociety';
+      final owner = vernet_flavor.appFlavor == 'dev' ? 'elt7' : 'osociety';
       for (final beta in [false, true]) {
         final client = MockClient((request) async {
           expect(

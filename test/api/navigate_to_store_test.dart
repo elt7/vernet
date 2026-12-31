@@ -11,6 +11,7 @@ import 'package:url_launcher_platform_interface/url_launcher_platform_interface.
 import 'package:vernet/api/update_checker.dart';
 import 'package:vernet/l10n/app_localizations.dart';
 import 'package:vernet/providers/dark_theme_provider.dart';
+import 'package:vernet/values/build_flavor.dart' as vernet_flavor;
 
 class MockUrlLauncherPlatform extends Mock
     with MockPlatformInterfaceMixin
@@ -21,7 +22,9 @@ class FakeLaunchOptions extends Fake implements LaunchOptions {}
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  const githubReleases = 'https://github.com/osociety/vernet/releases/latest';
+  const githubReleases = vernet_flavor.appFlavor == 'dev'
+      ? 'https://github.com/elt7/vernet/releases/latest'
+      : 'https://github.com/osociety/vernet/releases/latest';
 
   late MockUrlLauncherPlatform launcher;
 
