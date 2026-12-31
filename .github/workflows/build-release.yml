@@ -7,9 +7,15 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish a new GitHub APK release with the verified production signer (main only)'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: build-release-${{ github.ref }}
@@ -20,9 +26,38 @@ jobs:
     name: Test and build universal APK
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      PUBLISH_RELEASE: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish == true }}
+    outputs:
+      full: ${{ steps.version.outputs.full }}
+      version: ${{ steps.version.outputs.version }}
+      code: ${{ steps.version.outputs.code }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Refuse publication from non-main refs
+        if: github.event_name == 'workflow_dispatch' && inputs.publish == true && github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Publication must be dispatched from main."
+          exit 1
+
+      - name: Read version
+        id: version
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          full="$(sed -nE 's/^version: ([0-9]+\.[0-9]+\.[0-9]+\+[1-9][0-9]*)$/\1/p' pubspec.yaml)"
+          if [[ ! "$full" =~ ^[0-9]+\.[0-9]+\.[0-9]+\+[1-9][0-9]*$ ]]; then
+            echo "::error::pubspec.yaml must contain a version like 1.11.0+95."
+            exit 1
+          fi
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+          echo "version=${full%%+*}" >> "$GITHUB_OUTPUT"
+          echo "code=${full##*+}" >> "$GITHUB_OUTPUT"
 
       - name: Setup Java
         uses: actions/setup-java@v5
@@ -35,6 +70,16 @@ jobs:
         with:
           channel: stable
           cache: true
+
+      - name: Install APK verification tools
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -n "$sdk"
+          manager="$sdk/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$manager"
+          yes | "$manager" --licenses >/dev/null || true
+          "$manager" "build-tools;35.0.0"
 
       - name: Install dependencies
         run: flutter pub get
@@ -50,65 +95,70 @@ jobs:
 
       - name: Prepare Android signing
         env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEYSTORE_BASE64: ${{ env.PUBLISH_RELEASE == 'true' && secrets.ANDROID_KEYSTORE_BASE64 || '' }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ env.PUBLISH_RELEASE == 'true' && secrets.ANDROID_KEYSTORE_PASSWORD || '' }}
+          ANDROID_KEY_PASSWORD: ${{ env.PUBLISH_RELEASE == 'true' && secrets.ANDROID_KEY_PASSWORD || '' }}
+          ANDROID_KEY_ALIAS: ${{ env.PUBLISH_RELEASE == 'true' && secrets.ANDROID_KEY_ALIAS || '' }}
         run: |
           set -euo pipefail
-          if [[ -n "${ANDROID_KEYSTORE_BASE64}" ]]; then
-            echo "${ANDROID_KEYSTORE_BASE64}" | base64 --decode > "${GITHUB_WORKSPACE}/upload.jks"
-            {
-              echo "storeFile=${GITHUB_WORKSPACE}/upload.jks"
-              echo "storePassword=${ANDROID_KEYSTORE_PASSWORD}"
-              echo "keyPassword=${ANDROID_KEY_PASSWORD}"
-              echo "keyAlias=${ANDROID_KEY_ALIAS}"
-            } > android/key.properties
+          umask 077
+          if [[ "$PUBLISH_RELEASE" == "true" ]]; then
+            for secret in ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_PASSWORD ANDROID_KEY_ALIAS; do
+              if [[ -z "${!secret:-}" ]]; then
+                echo "::error::Missing required production signing secret: $secret"
+                exit 1
+              fi
+            done
+          fi
+          mkdir -p "$RUNNER_TEMP/vernet-signing"
+          key="$RUNNER_TEMP/vernet-signing/release.jks"
+          if [[ "$PUBLISH_RELEASE" == "true" ]]; then
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$key"
+            test -s "$key"
+            store_pass="$ANDROID_KEYSTORE_PASSWORD"
+            key_pass="$ANDROID_KEY_PASSWORD"
+            key_alias="$ANDROID_KEY_ALIAS"
           else
-            keytool -genkeypair -v \
-              -keystore "${GITHUB_WORKSPACE}/ci-release.jks" \
-              -alias vernet \
+            echo "::notice::Test artifact only; temporary CI signer cannot be used for public updates."
+            store_pass="$(openssl rand -hex 24)"
+            key_pass="$store_pass"
+            key_alias="vernet-test"
+            keytool -genkeypair \
+              -keystore "$key" \
+              -storetype PKCS12 \
+              -alias "$key_alias" \
               -keyalg RSA \
               -keysize 2048 \
               -validity 10000 \
-              -storepass android \
-              -keypass android \
-              -dname "CN=Vernet CI, OU=CI, O=Vernet, L=Internet, ST=Internet, C=US"
-            {
-              echo "storeFile=${GITHUB_WORKSPACE}/ci-release.jks"
-              echo "storePassword=android"
-              echo "keyPassword=android"
-              echo "keyAlias=vernet"
-            } > android/key.properties
+              -storepass "$store_pass" \
+              -keypass "$key_pass" \
+              -dname "CN=Vernet Test CI, OU=CI, O=Vernet, C=US"
           fi
+          {
+            printf '%s\n' "storeFile=$key"
+            printf '%s\n' "storePassword=$store_pass"
+            printf '%s\n' "keyPassword=$key_pass"
+            printf '%s\n' "keyAlias=$key_alias"
+          } > android/key.properties
 
       - name: Build universal release APK
-        # Flavors are required in this project; `dev` is the GitHub/F-Droid-style
-        # universal APK (no ABI split) that installs on any Android phone.
+        # The dev flavor is the fork's GitHub APK; never publish a store build.
         run: flutter build apk --release --flavor dev
 
-      - name: Read version
-        id: version
+      - name: Verify and stage APK
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          VERSION_CODE: ${{ steps.version.outputs.code }}
+          # Public certificate fingerprint of the intended durable fork key.
+          # It does not match the old CI-signed v1.11.0 installer.
+          EXPECTED_SIGNER_SHA256: '9e3dbd9366205e0eb3031d2d7d0320c546ac4e59e9312266deee2274fbacfa0c'
         run: |
           set -euo pipefail
-          full="$(sed -nE 's/^version: ([0-9]+\.[0-9]+\.[0-9]+\+[0-9]+)$/\1/p' pubspec.yaml)"
-          if [[ ! "$full" =~ ^[0-9]+\.[0-9]+\.[0-9]+\+[0-9]+$ ]]; then
-            echo "::error::pubspec.yaml must contain a version like 1.11.0+95."
-            exit 1
-          fi
-          version="${full%%+*}"
-          echo "full=${full}" >> "$GITHUB_OUTPUT"
-          echo "version=${version}" >> "$GITHUB_OUTPUT"
-          echo "tag=v${version}" >> "$GITHUB_OUTPUT"
-
-      - name: Stage APK
-        run: |
-          set -euo pipefail
-          mkdir -p dist
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          tools="$sdk/build-tools/35.0.0"
           src=""
           for candidate in \
             build/app/outputs/flutter-apk/app-dev-release.apk \
-            build/app/outputs/flutter-apk/app-release.apk \
             build/app/outputs/apk/dev/release/app-dev-release.apk
           do
             if [[ -f "$candidate" ]]; then
@@ -117,44 +167,114 @@ jobs:
             fi
           done
           if [[ -z "$src" ]]; then
-            echo "::error::Universal release APK was not found."
-            find build/app/outputs -name '*.apk' -print || true
+            echo "::error::Universal dev release APK was not found."
             exit 1
           fi
-          cp "$src" "dist/vernet-v${{ steps.version.outputs.version }}.apk"
-          sha256sum "dist/vernet-v${{ steps.version.outputs.version }}.apk" \
-            | tee "dist/vernet-v${{ steps.version.outputs.version }}.apk.sha256"
+          badging="$("$tools/aapt" dump badging "$src")"
+          package_line="$(printf '%s\n' "$badging" | sed -n '/^package: /p')"
+          if [[ "$package_line" != *"name='org.fsociety.vernet'"* ||
+                "$package_line" != *"versionName='$VERSION'"* ||
+                "$package_line" != *"versionCode='$VERSION_CODE'"* ]]; then
+            echo "::error::APK package or version does not match the dev flavor and pubspec.yaml."
+            exit 1
+          fi
+          cert_info="$("$tools/apksigner" verify --verbose --print-certs "$src")"
+          printf '%s\n' "$cert_info"
+          if [[ "$PUBLISH_RELEASE" == "true" ]]; then
+            actual="$(printf '%s\n' "$cert_info" | sed -nE 's/^Signer #[0-9]+ certificate SHA-256 digest: ([0-9a-fA-F]+)$/\1/p' | tr '[:upper:]' '[:lower:]')"
+            if [[ "$actual" != "$EXPECTED_SIGNER_SHA256" ]]; then
+              echo "::error::APK signer does not match the verified production certificate."
+              exit 1
+            fi
+          fi
+          mkdir -p dist
+          cp "$src" "dist/vernet-v${VERSION}.apk"
+          (cd dist && sha256sum "vernet-v${VERSION}.apk" > "vernet-v${VERSION}.apk.sha256")
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v6
         with:
-          name: vernet-v${{ steps.version.outputs.version }}-apk
+          name: vernet-v${{ steps.version.outputs.version }}-${{ env.PUBLISH_RELEASE == 'true' && 'production' || 'test' }}-apk
           path: |
             dist/vernet-v${{ steps.version.outputs.version }}.apk
             dist/vernet-v${{ steps.version.outputs.version }}.apk.sha256
           if-no-files-found: error
 
-      - name: Publish GitHub Release
-        if: github.event_name != 'pull_request'
+      - name: Clean up signing material
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/vernet-signing/release.jks" android/key.properties
+
+  publish:
+    name: Publish new APK release
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish == true
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: publish-new-vernet-apk
+      cancel-in-progress: false
+    steps:
+      - name: Checkout exact release commit
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+
+      - name: Download verified production APK
+        uses: actions/download-artifact@v4.3.0
+        with:
+          name: vernet-v${{ needs.build.outputs.version }}-production-apk
+          path: release-assets
+
+      - name: Publish a new immutable release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAG: ${{ steps.version.outputs.tag }}
-          VERSION: ${{ steps.version.outputs.version }}
+          FULL: ${{ needs.build.outputs.full }}
+          VERSION: ${{ needs.build.outputs.version }}
+          VERSION_CODE: ${{ needs.build.outputs.code }}
         run: |
           set -euo pipefail
-          apk="dist/vernet-v${VERSION}.apk"
-          hash="$(cut -d' ' -f1 "${apk}.sha256")"
-          notes="Vernet v${VERSION}
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          source_version="$(sed -nE 's/^version: ([0-9]+\.[0-9]+\.[0-9]+\+[1-9][0-9]*)$/\1/p' pubspec.yaml)"
+          [[ "$FULL" =~ ^[0-9]+\.[0-9]+\.[0-9]+\+[1-9][0-9]*$ ]]
+          test "$source_version" = "$FULL"
+          test "$VERSION" = "${FULL%%+*}"
+          test "$VERSION_CODE" = "${FULL##*+}"
+          TAG="v$VERSION"
+          apk="release-assets/vernet-v${VERSION}.apk"
+          hash="$(sha256sum "$apk" | cut -d' ' -f1)"
+          expected="$(cut -d' ' -f1 "${apk}.sha256")"
+          [[ "$hash" =~ ^[0-9a-f]{64}$ ]]
+          test "$hash" = "$expected"
 
-          - Painel de IP público e vazamento de DNS: endereço público, provedor, resolvedor DNS e interpretação de privacidade.
-          - APK Android universal gerado automaticamente pela CI.
-
-          SHA-256 de vernet-v${VERSION}.apk:
-          ${hash}"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release ${TAG} already exists; skipping create."
-            exit 0
+          # Refuse an existing remote tag, or a failed tag/release lookup.
+          status=0
+          git ls-remote --exit-code --refs origin "refs/tags/$TAG" >/dev/null || status=$?
+          if [[ "$status" -ne 2 ]]; then
+            echo "::error::Tag $TAG already exists or could not be checked; nothing published."
+            exit 1
           fi
-          gh release create "$TAG" "$apk" \
-            --title "Vernet v${VERSION}" \
-            --notes "$notes"
+          release_tags="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/releases?per_page=100" --jq '.[].tag_name')"
+          if grep -Fxq "$TAG" <<< "$release_tags"; then
+            echo "::error::Release $TAG already exists; nothing published."
+            exit 1
+          fi
+
+          changelog="android/fastlane/metadata/android/pt-BR/changelogs/${VERSION_CODE}.txt"
+          if [[ ! -s "$changelog" ]]; then
+            changelog="android/fastlane/metadata/android/en-US/changelogs/${VERSION_CODE}.txt"
+          fi
+          test -s "$changelog"
+          notes="$RUNNER_TEMP/vernet-release-notes.txt"
+          {
+            cat "$changelog"
+            printf '\n\nSHA-256 de vernet-v%s.apk:\n%s\n' "$VERSION" "$hash"
+          } > "$notes"
+
+          # Push only a new tag at the tested commit, without force or asset
+          # replacement. A tag left after a failed release must be reviewed.
+          git tag "$TAG" "$GITHUB_SHA"
+          git push origin "refs/tags/$TAG:refs/tags/$TAG"
+          gh release create "$TAG" "$apk" "${apk}.sha256" \
+            --verify-tag --title "Vernet v$VERSION" --notes-file "$notes"
