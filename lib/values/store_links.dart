@@ -1,8 +1,9 @@
+import 'package:vernet/values/build_flavor.dart';
+
 /// Every external listing the app points at, in one place.
 ///
-/// The update checker, the support page and the updates page all link to the
-/// same releases and stores. A package or product id copied into three files
-/// is an id that drifts when the listing changes.
+/// Keep the upstream project and store links for attribution and support.
+/// The fork's Android GitHub releases have their own update channel.
 const String githubRepositoryUrl = 'https://github.com/osociety/vernet';
 const String githubIssuesUrl = '$githubRepositoryUrl/issues';
 const String githubReleasesUrl = '$githubRepositoryUrl/releases';
@@ -16,6 +17,15 @@ const String githubLatestReleaseApiUrl =
 /// Newest release of any kind, which is what a beta tester is offered.
 const String githubReleasesApiUrl =
     'https://api.github.com/repos/osociety/vernet/releases';
+
+const String githubDevReleasesUrl = 'https://github.com/elt7/vernet/releases';
+const String githubDevReleasesApiUrl =
+    'https://api.github.com/repos/elt7/vernet/releases';
+
+/// Only the Android GitHub (dev) build follows the fork's releases. Store,
+/// F-Droid and unflavored builds retain the original links.
+String githubUpdateReleasesUrlFor({String flavor = appFlavor}) =>
+    flavor == 'dev' ? githubDevReleasesUrl : githubReleasesUrl;
 
 const String playStoreListingUrl =
     'https://play.google.com/store/apps/details?id=org.fsociety.vernet.store';

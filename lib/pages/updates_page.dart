@@ -10,7 +10,7 @@ import 'package:vernet/main.dart';
 import 'package:vernet/ui/adaptive/adaptive_list.dart';
 import 'package:vernet/ui/adaptive/adaptive_radio.dart';
 import 'package:vernet/utils/localization.dart';
-import 'package:vernet/values/build_flavor.dart';
+import 'package:vernet/values/build_flavor.dart' as vernet_flavor;
 import 'package:vernet/values/keys.dart';
 import 'package:vernet/values/store_links.dart';
 
@@ -62,6 +62,7 @@ class UpdatesPage extends StatefulWidget {
     required String os,
     required bool isStoreBuild,
     required AppLocalizations l10n,
+    String flavor = vernet_flavor.appFlavor,
   }) {
     switch (os) {
       case 'android':
@@ -78,7 +79,7 @@ class UpdatesPage extends StatefulWidget {
                 autoUpdate: l10n.updatesFdroidAuto,
                 betaHowTo: l10n.updatesFdroidBetaHow,
                 betaLinkLabel: l10n.updatesFdroidBetaLink,
-                betaLinkUrl: githubReleasesUrl,
+                betaLinkUrl: githubUpdateReleasesUrlFor(flavor: flavor),
               );
       case 'linux':
         return UpdateGuidance(
@@ -147,7 +148,7 @@ class _UpdatesPageState extends State<UpdatesPage> {
     final l10n = context.l10n;
     final guidance = UpdatesPage.guidanceFor(
       os: Platform.operatingSystem,
-      isStoreBuild: kStoreBuild,
+      isStoreBuild: vernet_flavor.kStoreBuild,
       l10n: l10n,
     );
     return Scaffold(

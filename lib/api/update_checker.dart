@@ -10,6 +10,7 @@ import 'package:vernet/helper/utils_helper.dart';
 import 'package:vernet/main.dart';
 import 'package:vernet/ui/update_channel_dialog.dart';
 import 'package:vernet/utils/localization.dart';
+import 'package:vernet/values/build_flavor.dart';
 import 'package:vernet/values/store_links.dart';
 
 @visibleForTesting
@@ -66,9 +67,19 @@ Future<bool> checkUpdates(
 /// Stable asks for the newest non-draft, non-pre-release; beta asks for the
 /// newest release of any kind.
 @visibleForTesting
-Uri releaseApiUrlFor({required bool beta}) => beta
-    ? Uri.parse('$githubReleasesApiUrl?per_page=1')
-    : Uri.parse(githubLatestReleaseApiUrl);
+Uri releaseApiUrlFor({
+  required bool beta,
+  String flavor = appFlavor,
+}) {
+  if (flavor == 'dev') {
+    return beta
+        ? Uri.parse('$githubDevReleasesApiUrl?per_page=1')
+        : Uri.parse('$githubDevReleasesApiUrl/latest');
+  }
+  return beta
+      ? Uri.parse('$githubReleasesApiUrl?per_page=1')
+      : Uri.parse(githubLatestReleaseApiUrl);
+}
 
 List<int>? _versionParts(String version) {
   var normalized = version.trim();
@@ -162,8 +173,22 @@ Future<void> checkForUpdates(
   }
 }
 
+/// GitHub's latest-release redirect excludes pre-releases. The fork's beta
+/// channel must open its full release list instead.
+@visibleForTesting
+String releasePageUrlFor({
+  required bool beta,
+  String flavor = appFlavor,
+}) {
+  if (flavor != 'dev') return githubLatestReleaseUrl;
+  return beta ? githubDevReleasesUrl : '$githubDevReleasesUrl/latest';
+}
+
 /// Store releases trail the GitHub one, so the user is asked which to open.
-Future<void> navigateToStore(BuildContext context) async {
+Future<void> navigateToStore(
+  BuildContext context, {
+  String flavor = appFlavor,
+}) async {
   final store = await _storeRelease();
   if (!context.mounted) return;
   final channel =
@@ -173,7 +198,10 @@ Future<void> navigateToStore(BuildContext context) async {
     case UpdateChannel.store:
       await store?.open(context);
     case UpdateChannel.github:
-      await launchURLWithWarning(context, githubLatestReleaseUrl);
+      await launchURLWithWarning(
+        context,
+        releasePageUrlFor(beta: appSettings.betaUpdates, flavor: flavor),
+      );
     case null:
       break;
   }
