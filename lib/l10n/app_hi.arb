@@ -1089,5 +1089,6 @@
   "publicIpDnsPrivacyUnknown": "यह तय नहीं हो सका कि DNS कनेक्शन प्रदाता से जा रहा है या स्वतंत्र रिज़ॉल्वर से।",
   "publicIpDnsConnectionTitle": "कनेक्शन",
   "changelogPublicIpDns": "नया सार्वजनिक IP और DNS लीक पैनल सार्वजनिक पता, ISP और DNS प्रश्नों का जवाब देने वाला रिज़ॉल्वर दिखाता है",
-  "changelogGithubApk": "GitHub रिलीज़ में अब CI द्वारा बनाया गया सार्वत्रिक Android APK शामिल है"
+  "changelogGithubApk": "GitHub रिलीज़ में अब CI द्वारा बनाया गया सार्वत्रिक Android APK शामिल है",
+  "changelogLessNetworkLogData": "डायग्नोस्टिक लॉग में अब स्थानीय नेटवर्क की कम जानकारी शामिल है"
 }

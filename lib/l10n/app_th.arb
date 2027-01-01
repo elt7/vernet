@@ -1089,5 +1089,6 @@
   "publicIpDnsPrivacyUnknown": "ระบุไม่ได้ว่า DNS ออกผ่านผู้ให้บริการการเชื่อมต่อหรือตัวแก้ไขอิสระ",
   "publicIpDnsConnectionTitle": "การเชื่อมต่อ",
   "changelogPublicIpDns": "แผง IP สาธารณะและการรั่วของ DNS ใหม่แสดงที่อยู่สาธารณะ ผู้ให้บริการ และตัวแก้ไขที่ตอบคำถาม DNS",
-  "changelogGithubApk": "รุ่นบน GitHub มีไฟล์ APK Android แบบใช้ได้ทุกเครื่องที่ CI สร้างแล้ว"
+  "changelogGithubApk": "รุ่นบน GitHub มีไฟล์ APK Android แบบใช้ได้ทุกเครื่องที่ CI สร้างแล้ว",
+  "changelogLessNetworkLogData": "บันทึกการวินิจฉัยมีรายละเอียดเกี่ยวกับเครือข่ายท้องถิ่นน้อยลง"
 }

@@ -1089,5 +1089,6 @@
   "publicIpDnsPrivacyUnknown": "Ei voitu päätellä, kulkeeko DNS yhteyden tarjoajan vai riippumattoman resolverin kautta.",
   "publicIpDnsConnectionTitle": "Yhteys",
   "changelogPublicIpDns": "Uusi julkisen IP:n ja DNS-vuodon paneeli näyttää julkisen osoitteen, palveluntarjoajan ja DNS-kyselyihin vastaavan resolverin",
-  "changelogGithubApk": "GitHub-julkaisut sisältävät nyt CI:n rakentaman yleisen Android-APK:n"
+  "changelogGithubApk": "GitHub-julkaisut sisältävät nyt CI:n rakentaman yleisen Android-APK:n",
+  "changelogLessNetworkLogData": "Vianmäärityslokit sisältävät nyt vähemmän tietoja paikallisverkosta"
 }

@@ -1,0 +1,1 @@
+Diagnostic logs now include fewer details about the local network.

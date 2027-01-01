@@ -5166,5 +5166,9 @@
   "changelogGithubApk": "GitHub releases now include a universal Android APK built by CI",
   "@changelogGithubApk": {
     "description": "What's New release-note bullet."
+  },
+  "changelogLessNetworkLogData": "Diagnostic logs now include fewer details about the local network",
+  "@changelogLessNetworkLogData": {
+    "description": "What's New release-note bullet."
   }
 }

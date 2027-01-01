@@ -1089,5 +1089,6 @@
   "publicIpDnsPrivacyUnknown": "Nu s-a putut stabili dacă DNS iese prin furnizorul conexiunii sau printr-un resolver independent.",
   "publicIpDnsConnectionTitle": "Conexiune",
   "changelogPublicIpDns": "Un panou nou de IP public și scurgere DNS arată adresa publică, furnizorul și resolverul care răspunde interogărilor DNS",
-  "changelogGithubApk": "Versiunile GitHub includ acum un APK Android universal construit de CI"
+  "changelogGithubApk": "Versiunile GitHub includ acum un APK Android universal construit de CI",
+  "changelogLessNetworkLogData": "Jurnalele de diagnosticare conțin acum mai puține detalii despre rețeaua locală"
 }

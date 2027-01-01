@@ -1089,5 +1089,6 @@
   "publicIpDnsPrivacyUnknown": "DNS가 연결 제공자를 통하는지 독립 리졸버를 통하는지 판단하지 못했습니다.",
   "publicIpDnsConnectionTitle": "연결",
   "changelogPublicIpDns": "새 공인 IP 및 DNS 유출 패널이 공인 주소, ISP, DNS 질의에 응답하는 리졸버를 보여 줍니다",
-  "changelogGithubApk": "GitHub 릴리스에 CI가 빌드한 범용 Android APK가 포함됩니다"
+  "changelogGithubApk": "GitHub 릴리스에 CI가 빌드한 범용 Android APK가 포함됩니다",
+  "changelogLessNetworkLogData": "진단 로그에 기록되는 로컬 네트워크 세부 정보를 줄였습니다"
 }

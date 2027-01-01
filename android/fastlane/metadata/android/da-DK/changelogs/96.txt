@@ -1,0 +1,1 @@
+Diagnoselogfiler indeholder nu færre oplysninger om det lokale netværk.

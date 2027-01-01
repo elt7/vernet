@@ -43,6 +43,19 @@ runs:
         esac
         echo "value=$arch" >> "$GITHUB_OUTPUT"
 
+    # Flutter's Windows SDK archive is a ZIP. Some hosted runner images no
+    # longer include unzip (flutter-action invokes it from its Bash setup).
+    - name: Ensure unzip on Windows x64
+      if: ${{ runner.os == 'Windows' && steps.arch.outputs.value == 'x64' }}
+      shell: bash
+      run: |
+        set -euo pipefail
+        if ! command -v unzip >/dev/null 2>&1; then
+          choco install unzip --yes --no-progress
+          hash -r
+        fi
+        unzip -v >/dev/null
+
     # x64 (any OS) and macOS (any arch) use the action
     - name: Setup Flutter
       id: flutter-x64

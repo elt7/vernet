@@ -1089,5 +1089,6 @@
   "publicIpDnsPrivacyUnknown": "לא ניתן לקבוע אם ה-DNS יוצא דרך ספק החיבור או דרך פותר עצמאי.",
   "publicIpDnsConnectionTitle": "חיבור",
   "changelogPublicIpDns": "לוח חדש של IP ציבורי ודליפת DNS מציג את הכתובת הציבורית, הספק והפותר שעונה לשאילתות DNS",
-  "changelogGithubApk": "מהדורות GitHub כוללות כעת APK אנדרואיד אוניברסלי שנבנה ב-CI"
+  "changelogGithubApk": "מהדורות GitHub כוללות כעת APK אנדרואיד אוניברסלי שנבנה ב-CI",
+  "changelogLessNetworkLogData": "יומני האבחון כוללים כעת פחות פרטים על הרשת המקומית"
 }

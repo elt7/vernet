@@ -1089,5 +1089,6 @@
   "publicIpDnsPrivacyUnknown": "Non è stato possibile capire se il DNS esce dal provider della connessione o da un resolver indipendente.",
   "publicIpDnsConnectionTitle": "Connessione",
   "changelogPublicIpDns": "Un nuovo pannello IP pubblico e perdita DNS mostra l'indirizzo pubblico, il provider e quale resolver risponde alle query DNS",
-  "changelogGithubApk": "Le release GitHub includono ora un APK Android universale creato dalla CI"
+  "changelogGithubApk": "Le release GitHub includono ora un APK Android universale creato dalla CI",
+  "changelogLessNetworkLogData": "I log di diagnostica ora contengono meno dettagli sulla rete locale"
 }
